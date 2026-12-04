@@ -12,6 +12,18 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Furbo / Petcube integration, created from the Gladys JavaScript template.
+- First version of the Furbo / Petcube integration: cameras discovered from a cloud account (image, motion, treat button), polled at a configurable interval.
+- Scene triggers `motion_detected`, `bark_detected` and `camera_offline`; scene actions `give_treat` and `refresh_cameras`; dashboard widget `pets_status`.
+- `test_connection` configuration action; manifest texts, messages and docs in English, French, German and Spanish.
+
+### Changed
+
+- The integration is cloud-only (`transports: ["cloud"]`) and worldwide (no `countries`).
+- Neither brand has an official public API: the cloud client talks to a documented REST contract at the user-supplied HTTPS address (see `src/cloud.js`).
+- SDK `@gladysassistant/integration-sdk` checked: 0.16.1 is already the latest.
+
+### Removed
+
+- The template's demo devices, Open-Meteo weather driver and their manifest entries, tests and docs.
 
 [Unreleased]: https://github.com/gboulvin/gladys-furbo-petcube/commits/main

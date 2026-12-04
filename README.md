@@ -1,6 +1,6 @@
 # Furbo / Petcube
 
-Caméras pour animaux
+Pet cameras (Furbo and Petcube): snapshots, motion, barks and treats, from the cloud.
 
 _Intégration Furbo / Petcube pour Gladys Assistant._
 

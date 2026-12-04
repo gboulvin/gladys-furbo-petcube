@@ -3,79 +3,125 @@
   "type": "device",
   "name": "Furbo / Petcube",
   "description": {
-    "en": "Caméras pour animaux",
-    "fr": "Intégration Furbo / Petcube pour Gladys Assistant.",
-    "de": "Furbo / Petcube-Integration für Gladys Assistant.",
-    "es": "Integración de Furbo / Petcube para Gladys Assistant."
+    "en": "Furbo and Petcube pet cameras: snapshots, motion, barks, treats",
+    "fr": "Caméras Furbo et Petcube : images, mouvements, aboiements, friandises",
+    "de": "Furbo- und Petcube-Haustierkameras: Bilder, Bewegung, Bellen, Leckerlis",
+    "es": "Cámaras para mascotas Furbo y Petcube: imágenes, movimiento, ladridos"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-furbo-petcube:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-furbo-petcube/main/cover.png",
-  "categories": ["appliances", "security"],
-  "transports": ["local", "cloud"],
+  "categories": ["security"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Cloud account",
+        "fr": "Compte cloud",
+        "de": "Cloud-Konto",
+        "es": "Cuenta en la nube"
       },
-      "links": [
+      "description": {
+        "en": "Furbo and Petcube have no public API: enter your app account and the HTTPS address of the cloud gateway that exposes it.",
+        "fr": "Furbo et Petcube n'ont pas d'API publique : saisissez votre compte de l'appli et l'adresse HTTPS de la passerelle cloud qui l'expose.",
+        "de": "Furbo und Petcube haben keine öffentliche API: Geben Sie Ihr App-Konto und die HTTPS-Adresse des Cloud-Gateways ein.",
+        "es": "Furbo y Petcube no tienen API pública: introduzca su cuenta de la app y la dirección HTTPS de la pasarela en la nube."
+      }
+    },
+    {
+      "key": "provider",
+      "type": "select",
+      "label": {
+        "en": "Brand",
+        "fr": "Marque",
+        "de": "Marke",
+        "es": "Marca"
+      },
+      "required": true,
+      "default": "furbo",
+      "options": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "value": "furbo",
+          "label": {
+            "en": "Furbo",
+            "fr": "Furbo",
+            "de": "Furbo",
+            "es": "Furbo"
+          }
+        },
+        {
+          "value": "petcube",
+          "label": {
+            "en": "Petcube",
+            "fr": "Petcube",
+            "de": "Petcube",
+            "es": "Petcube"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Account e-mail",
+        "fr": "E-mail du compte",
+        "de": "Konto-E-Mail",
+        "es": "Correo de la cuenta"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.fr",
+        "de": "sie@beispiel.de",
+        "es": "usted@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "api_base_url",
+      "type": "string",
+      "label": {
+        "en": "API address",
+        "fr": "Adresse de l'API",
+        "de": "API-Adresse",
+        "es": "Dirección de la API"
+      },
+      "placeholder": {
+        "en": "https://gateway.example.com/api",
+        "fr": "https://passerelle.exemple.fr/api",
+        "de": "https://gateway.beispiel.de/api",
+        "es": "https://pasarela.ejemplo.es/api"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,65 +131,152 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
       "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "label": {
+        "en": "Motion detected",
+        "fr": "Mouvement détecté",
+        "de": "Bewegung erkannt",
+        "es": "Movimiento detectado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A pet camera saw something move.",
+        "fr": "Une caméra pour animaux a vu bouger quelque chose.",
+        "de": "Eine Haustierkamera hat eine Bewegung erkannt.",
+        "es": "Una cámara para mascotas vio un movimiento."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Camera",
+            "fr": "Caméra",
+            "de": "Kamera",
+            "es": "Cámara"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "camera",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Camera name",
+            "fr": "Nom de la caméra",
+            "de": "Kameraname",
+            "es": "Nombre de la cámara"
+          }
+        }
+      ]
+    },
+    {
+      "key": "bark_detected",
+      "label": {
+        "en": "Bark detected",
+        "fr": "Aboiement détecté",
+        "de": "Bellen erkannt",
+        "es": "Ladrido detectado"
+      },
+      "description": {
+        "en": "A pet camera heard barking.",
+        "fr": "Une caméra pour animaux a entendu un aboiement.",
+        "de": "Eine Haustierkamera hat Bellen gehört.",
+        "es": "Una cámara para mascotas oyó un ladrido."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Camera",
+            "fr": "Caméra",
+            "de": "Kamera",
+            "es": "Cámara"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "camera",
+          "type": "string",
+          "label": {
+            "en": "Camera name",
+            "fr": "Nom de la caméra",
+            "de": "Kameraname",
+            "es": "Nombre de la cámara"
+          }
+        }
+      ]
+    },
+    {
+      "key": "camera_offline",
+      "label": {
+        "en": "Camera offline",
+        "fr": "Caméra hors ligne",
+        "de": "Kamera offline",
+        "es": "Cámara sin conexión"
+      },
+      "description": {
+        "en": "A pet camera lost its connection.",
+        "fr": "Une caméra pour animaux a perdu sa connexion.",
+        "de": "Eine Haustierkamera hat die Verbindung verloren.",
+        "es": "Una cámara para mascotas perdió la conexión."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Camera",
+            "fr": "Caméra",
+            "de": "Kamera",
+            "es": "Cámara"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "camera",
+          "type": "string",
+          "label": {
+            "en": "Camera name",
+            "fr": "Nom de la caméra",
+            "de": "Kameraname",
+            "es": "Nombre de la cámara"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "give_treat",
+      "label": {
+        "en": "Give a treat",
+        "fr": "Donner une friandise",
+        "de": "Leckerli geben",
+        "es": "Dar una golosina"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Throw a treat from a camera with a dispenser.",
+        "fr": "Lance une friandise depuis une caméra équipée d'un distributeur.",
+        "de": "Wirft ein Leckerli aus einer Kamera mit Spender.",
+        "es": "Lanza una golosina desde una cámara con dispensador."
       },
       "timeout_seconds": 15,
       "fields": [
@@ -151,29 +284,75 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Camera",
+            "fr": "Caméra",
+            "de": "Kamera",
+            "es": "Cámara"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "dispensed",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Treat given",
+            "fr": "Friandise donnée",
+            "de": "Leckerli gegeben",
+            "es": "Golosina dada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_cameras",
+      "label": {
+        "en": "Refresh the cameras",
+        "fr": "Rafraîchir les caméras",
+        "de": "Kameras aktualisieren",
+        "es": "Actualizar las cámaras"
+      },
+      "description": {
+        "en": "Read the cloud now: states, snapshots and triggers.",
+        "fr": "Lit le cloud maintenant : états, images et déclencheurs.",
+        "de": "Liest die Cloud jetzt: Status, Bilder und Auslöser.",
+        "es": "Lee la nube ahora: estados, imágenes y disparadores."
+      },
+      "timeout_seconds": 30,
+      "fields": [],
+      "outputs": [
+        {
+          "key": "cameras",
+          "type": "number",
+          "label": {
+            "en": "Cameras found",
+            "fr": "Caméras trouvées",
+            "de": "Gefundene Kameras",
+            "es": "Cámaras encontradas"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "pets_status",
+      "label": {
+        "en": "Pet cameras",
+        "fr": "Caméras pour animaux",
+        "de": "Haustierkameras",
+        "es": "Cámaras para mascotas"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Online state and motion of each camera, with a refresh button.",
+        "fr": "État en ligne et mouvement de chaque caméra, avec un bouton de rafraîchissement.",
+        "de": "Online-Status und Bewegung jeder Kamera, mit Aktualisierungsknopf.",
+        "es": "Estado en línea y movimiento de cada cámara, con botón de actualización."
+      },
+      "icon": "video",
+      "action_timeout_seconds": 30
     }
   ]
 }
