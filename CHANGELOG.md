@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-04
+
 ### Added
 
 - First version of the Furbo / Petcube integration: cameras discovered from a cloud account (image, motion, treat button), polled at a configurable interval.
@@ -26,4 +28,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, Open-Meteo weather driver and their manifest entries, tests and docs.
 
-[Unreleased]: https://github.com/gboulvin/gladys-furbo-petcube/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-furbo-petcube/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-furbo-petcube/releases/tag/v1.1.0
