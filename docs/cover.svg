@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#fff3e0"/>
+  <rect y="400" width="800" height="134" fill="#ffe0b2"/>
+  <!-- camera body -->
+  <rect x="290" y="110" width="220" height="250" rx="110" fill="#37474f"/>
+  <circle cx="400" cy="200" r="62" fill="#263238"/>
+  <circle cx="400" cy="200" r="40" fill="#455a64"/>
+  <circle cx="400" cy="200" r="16" fill="#80cbc4"/>
+  <circle cx="386" cy="188" r="6" fill="#fff"/>
+  <rect x="340" y="290" width="120" height="14" rx="7" fill="#ff9800"/>
+  <rect x="360" y="360" width="80" height="40" fill="#455a64"/>
+  <rect x="320" y="396" width="160" height="16" rx="8" fill="#37474f"/>
+  <!-- paw -->
+  <g fill="#ff9800">
+    <ellipse cx="640" cy="330" rx="40" ry="34"/>
+    <ellipse cx="590" cy="280" rx="15" ry="20"/>
+    <ellipse cx="625" cy="262" rx="15" ry="20"/>
+    <ellipse cx="662" cy="262" rx="15" ry="20"/>
+    <ellipse cx="695" cy="280" rx="15" ry="20"/>
+  </g>
+  <text x="400" y="470" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="64" font-weight="bold" fill="#37474f">Furbo / Petcube</text>
+  <text x="400" y="508" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#6d4c41">Gladys Assistant</text>
+</svg>
